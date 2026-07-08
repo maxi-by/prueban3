@@ -178,7 +178,7 @@ def main():
                     continue
                 proveedor = input("Ingrese proveedor: ")
                 if not validar_proveedor(proveedor):
-                    print("Error: Debe ingredar el proveedor del insumo")
+                    print("Error: Debe ingresar el proveedor del insumo")
                     continue
                 try:
                     precio = int(input("Ingrese precio: "))
