@@ -60,3 +60,65 @@ def actualizar_precio(codigo, nuevo_precio, inventario):
         inventario[codigo][0] = nuevo_precio
         return True
     return False
+def validar_codigo(codigo):
+    if codigo.strip() != "":
+        return True
+    else:
+        return False
+def validar_descripcion(descripcion):
+    if descripcion.strip() != "":
+        return True
+    else:
+        return False
+def validar_categoria(categoria):
+    if categoria.strip() != "":
+        return True
+    else:
+        return False
+def validar_tipo_uso(tipo_uso):
+    if tipo_uso.strip() != "":
+        return True
+    else:
+        return False
+def validar_marca(marca):
+    if marca.strip() != "":
+        return True
+    else:
+        return False
+def validar_es_esteril(es_esteril):
+    if es_esteril == "s" or es_esteril == "n":
+        return True
+    else:
+        return False
+def validar_proveedor(proveedor):
+    if proveedor.strip() != "":
+        return True
+    else:
+        return False
+def validar_precio(precio):
+    if precio > 0:
+        return True
+    else:
+        return False
+def validar_stock(stock):
+    if stock >= 0:
+        return True
+    else:
+        return False
+def agregar_insumo(codigo, descripcion, categoria, tipo_uso, marca, es_esteril, proveedor, precio, unidades, inventario, productos):
+    if buscar_codigo(codigo, inventario):
+        return False
+    else:
+        if es_esteril == "s":
+            es_esteril_bool = True
+        else:
+            es_esteril_bool = False
+        productos[codigo.upper()] = [descripcion,categoria,tipo_uso,marca,es_esteril_bool,proveedor]
+        inventario[codigo.upper()] = [precio,unidades]
+        return True
+def eliminar_insumo(codigo,inventario, productos):
+    if buscar_codigo(codigo, inventario):
+        productos.pop(codigo)
+        inventario.pop(codigo)
+        return True
+    return False
