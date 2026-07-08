@@ -49,3 +49,14 @@ def busqueda_precio(p_min, p_max, inventario, productos):
         resultados.sort()
         for producto in resultados:
             print(f"- {producto}")
+def buscar_codigo(codigo, inventario):
+    for clave in inventario:
+        if clave.upper() == codigo.upper():
+            return True
+    return False
+def actualizar_precio(codigo, nuevo_precio, inventario):
+    codigo = codigo.upper()
+    if buscar_codigo(codigo, inventario):
+        inventario[codigo][0] = nuevo_precio
+        return True
+    return False
